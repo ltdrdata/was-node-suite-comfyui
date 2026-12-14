@@ -6537,9 +6537,7 @@ class WAS_Canny_Filter:
 
             batch_tensor.append(pil2tensor(image_canny))
 
-        batch_tensor = torch.cat(batch_tensor, dim=0)
-
-        return (pil2tensor(image_canny), )
+        return (torch.cat(batch_tensor, dim=0),)
 
     def Canny_detector(self, img, weak_th=None, strong_th=None):
 
